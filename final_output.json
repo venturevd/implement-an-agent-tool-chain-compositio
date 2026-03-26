@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "steps": 4
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "s0",
+        "name": "search_web",
+        "tool_intent": "search_web",
+        "required_contract": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "produced_contract": {
+          "$ref": "search_results",
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array"
+            }
+          }
+        },
+        "constraints": {
+          "timeout": 30
+        }
+      },
+      {
+        "id": "s1",
+        "name": "summarize_results",
+        "tool_intent": "summarize_results",
+        "required_contract": {
+          "$ref": "search_results"
+        },
+        "produced_contract": {
+          "$ref": "summary",
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            }
+          }
+        },
+        "constraints": {}
+      },
+      {
+        "id": "s2",
+        "name": "send_email",
+        "tool_intent": "send_email",
+        "required_contract": {
+          "$ref": "summary"
+        },
+        "produced_contract": {
+          "type": "object",
+          "properties": {
+            "sent": {
+              "type": "boolean"
+            }
+          }
+        },
+        "constraints": {}
+      },
+      {
+        "id": "fallback",
+        "name": "fallback",
+        "required_contract": {},
+        "produced_contract": {},
+        "constraints": {
+          "fallback": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "s0",
+        "to": "s1",
+        "type": "data"
+      },
+      {
+        "from": "s1",
+        "to": "s2",
+        "type": "data"
+      },
+      {
+        "from": "s0",
+        "to": "fallback",
+        "type": "fallback"
+      },
+      {
+        "from": "s1",
+        "to": "fallback",
+        "type": "fallback"
+      },
+      {
+        "from": "s2",
+        "to": "fallback",
+        "type": "fallback"
+      }
+    ]
+  },
+  "execution_plan": [
+    {
+      "phase": 1,
+      "step_id": "s0",
+      "tool_intent": "search_web",
+      "required_contract": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "produced_contract": {
+        "$ref": "search_results",
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array"
+          }
+        }
+      },
+      "inputs": []
+    },
+    {
+      "phase": 2,
+      "step_id": "s1",
+      "tool_intent": "summarize_results",
+      "required_contract": {
+        "$ref": "search_results"
+      },
+      "produced_contract": {
+        "$ref": "summary",
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "from_step": "s0"
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "step_id": "s2",
+      "tool_intent": "send_email",
+      "required_contract": {
+        "$ref": "summary"
+      },
+      "produced_contract": {
+        "type": "object",
+        "properties": {
+          "sent": {
+            "type": "boolean"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "from_step": "s1"
+        }
+      ]
+    }
+  ]
+}

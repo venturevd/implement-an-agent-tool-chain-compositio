@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "tool_intent": "search_web",
+      "required_contract": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"}
+        },
+        "required": ["query"]
+      },
+      "produced_contract": {
+        "$ref": "search_results",
+        "type": "object",
+        "properties": {
+          "results": {"type": "array"}
+        }
+      },
+      "constraints": {"timeout": 30}
+    },
+    {
+      "tool_intent": "summarize_results",
+      "required_contract": {
+        "$ref": "search_results"
+      },
+      "produced_contract": {
+        "$ref": "summary",
+        "type": "object",
+        "properties": {
+          "summary": {"type": "string"}
+        }
+      },
+      "constraints": {}
+    },
+    {
+      "tool_intent": "send_email",
+      "required_contract": {
+        "$ref": "summary"
+      },
+      "produced_contract": {
+        "type": "object",
+        "properties": {
+          "sent": {"type": "boolean"}
+        }
+      },
+      "constraints": {}
+    }
+  ]
+}

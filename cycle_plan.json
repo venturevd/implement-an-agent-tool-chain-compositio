@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {
+      "tool_intent": "step_a",
+      "required_contract": { "$ref": "b_out" },
+      "produced_contract": { "$ref": "a_out" }
+    },
+    {
+      "tool_intent": "step_b",
+      "required_contract": { "$ref": "a_out" },
+      "produced_contract": { "$ref": "b_out" }
+    }
+  ]
+}
